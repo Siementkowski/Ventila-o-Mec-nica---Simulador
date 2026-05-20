@@ -1,0 +1,91 @@
+{
+  "id": "04_pos_op",
+  "name": "Pós-operatório de Cirurgia Abdominal — Desmame",
+  "pathology": "pos_op",
+  "difficulty": "basico",
+
+  "patient_baseline": {
+    "age": 56,
+    "weight_kg": 72,
+    "height_cm": 163,
+    "sex": "F"
+  },
+
+  "initial_physiology": {
+    "Crs": 42,
+    "Raw": 8,
+    "shunt": 0.12,
+    "drive_co2": 0.88,
+    "FRC": 2400,
+    "auto_peep_tendency": false
+  },
+
+  "initial_vitals": {
+    "SpO2": 0.96,
+    "PaO2": 82,
+    "PaCO2": 42,
+    "pH": 7.37,
+    "HCO3": 24,
+    "HR": 88,
+    "SBP": 122,
+    "DBP": 74,
+    "temperature": 36.8
+  },
+
+  "recommended_settings": {
+    "mode": "PSV",
+    "VC_ml_kg": null,
+    "RR": 14,
+    "PEEP": 5,
+    "FiO2": 0.35,
+    "Pinsp": null,
+    "Psupport": 12,
+    "ie_ratio": 0.333
+  },
+
+  "deterioration_triggers": [
+    {
+      "condition_param": "FiO2",
+      "operator": ">=",
+      "threshold": 0.6,
+      "duration_ticks": 120,
+      "effect": { "shunt_delta": 0.02 },
+      "description": "FiO2 alta desnecessariamente → atelectasia de absorção"
+    },
+    {
+      "condition_param": "PaCO2",
+      "operator": ">",
+      "threshold": 50,
+      "duration_ticks": 60,
+      "effect": { "HR_delta": 15, "SBP_delta": 10 },
+      "description": "Hipercapnia — suporte insuficiente ou esforço respiratório excessivo"
+    },
+    {
+      "condition_param": "RR",
+      "operator": ">",
+      "threshold": 30,
+      "duration_ticks": 30,
+      "effect": { "shunt_delta": 0.03, "HR_delta": 20 },
+      "description": "Taquipneia → fadiga diafragmática → falha de desmame iminente"
+    }
+  ],
+
+  "victory_condition": {
+    "SpO2_min": 0.95,
+    "PaCO2_max": 54,
+    "RR_max": 25,
+    "sustained_ticks": 60,
+    "description": "Tolerar PSV com PS <= 12, SpO2 >= 95%, RR <= 25, PaCO2 <= 54 por 60 ticks"
+  },
+
+  "defeat_condition": {
+    "SpO2_min": 0.90,
+    "PaCO2_max": 58,
+    "RR_max": 35,
+    "description": "SpO2 < 90%, PaCO2 > 58 ou FR > 35 (falha de desmame com necessidade de reintubação)"
+  },
+
+  "narrative_intro": "Feminina, 56 anos, submetida a histerectomia abdominal total por endometriose estágio IV com aderências. Cirurgia durou 4h30. Você recebe a paciente na UTI em VCV com FiO2 1.0, FR 14, PEEP 5. Ela está acordando da anestesia, começa a abrir os olhos e apresenta esforço respiratório espontâneo. É hora de iniciar o desmame e avaliar critérios de extubação.",
+
+  "clinical_context": "Desmame ventilatório pós-cirúrgico. Paciente sem doença pulmonar prévia. Objetivo: transitar de modo controlado para PSV e avaliar critérios de extubação. Critérios clássicos: SpO2 ≥ 95% com FiO2 ≤ 0.4, FR ≤ 25, Volume minuto < 12L, ausência de esforço excessivo, hemodinamicamente estável, reflexo de tosse presente, secreção manejável. FiO2 deve ser reduzida progressivamente — manter FiO2 1.0 desnecessariamente causa atelectasia de absorção e retarda o desmame. Teste de ventilação espontânea (TVE) em PSV com suporte baixo (5-8 cmH2O) é o padrão."
+}

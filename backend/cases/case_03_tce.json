@@ -1,0 +1,107 @@
+{
+  "id": "03_tce",
+  "name": "TCE Grave com Hipertensão Intracraniana",
+  "pathology": "tce",
+  "difficulty": "avancado",
+
+  "patient_baseline": {
+    "age": 29,
+    "weight_kg": 82,
+    "height_cm": 180,
+    "sex": "M"
+  },
+
+  "initial_physiology": {
+    "Crs": 45,
+    "Raw": 8,
+    "shunt": 0.10,
+    "drive_co2": 1.05,
+    "FRC": 2800,
+    "auto_peep_tendency": false
+  },
+
+  "initial_vitals": {
+    "SpO2": 0.96,
+    "PaO2": 83,
+    "PaCO2": 46,
+    "pH": 7.35,
+    "HCO3": 25,
+    "HR": 72,
+    "SBP": 145,
+    "DBP": 88,
+    "temperature": 37.2
+  },
+
+  "recommended_settings": {
+    "mode": "VCV",
+    "VC_ml_kg": 7,
+    "RR": 14,
+    "PEEP": 5,
+    "FiO2": 0.4,
+    "Pinsp": null,
+    "Psupport": null,
+    "ie_ratio": 0.333
+  },
+
+  "deterioration_triggers": [
+    {
+      "condition_param": "PaCO2",
+      "operator": "<",
+      "threshold": 30,
+      "duration_ticks": 30,
+      "effect": { "SBP_delta": 25, "HR_delta": -8 },
+      "description": "Hiperventilação excessiva → vasoconstrição cerebral → HIC → crise hipertensiva reflexa"
+    },
+    {
+      "condition_param": "PaCO2",
+      "operator": ">",
+      "threshold": 45,
+      "duration_ticks": 60,
+      "effect": { "SBP_delta": 20, "HR_delta": 15 },
+      "description": "Hipercapnia → vasodilatação cerebral → elevação da PIC"
+    },
+    {
+      "condition_param": "PaCO2",
+      "operator": ">",
+      "threshold": 55,
+      "duration_ticks": 30,
+      "effect": { "SBP_delta": 35, "HR_delta": -15, "shunt_delta": 0.03 },
+      "description": "Hipercapnia grave → PIC crítica → herniação iminente (tríade de Cushing)"
+    },
+    {
+      "condition_param": "PEEP",
+      "operator": ">",
+      "threshold": 10,
+      "duration_ticks": 60,
+      "effect": { "SBP_delta": 15 },
+      "description": "PEEP alto → reduz retorno venoso cerebral → eleva PIC"
+    },
+    {
+      "condition_param": "SpO2",
+      "operator": "<",
+      "threshold": 0.94,
+      "duration_ticks": 30,
+      "effect": { "SBP_delta": 20, "HR_delta": 20 },
+      "description": "Hipoxemia em TCE → lesão cerebral secundária"
+    }
+  ],
+
+  "victory_condition": {
+    "PaCO2_min": 35,
+    "PaCO2_max": 40,
+    "SpO2_min": 0.95,
+    "sustained_ticks": 60,
+    "description": "Manter PaCO2 35-40 mmHg e SpO2 ≥ 95% por 60 ticks"
+  },
+
+  "defeat_condition": {
+    "PaCO2_min": 28,
+    "PaCO2_max": 60,
+    "SBP_max": 180,
+    "description": "PaCO2 < 28 (isquemia) ou > 60 (herniação) ou PAS > 180 (hipertensão maligna)"
+  },
+
+  "narrative_intro": "Masculino, 29 anos, vítima de acidente motociclístico. TCE grave, GCS 6 na admissão. TC: hematoma subdural agudo à esquerda com desvio de linha média de 5mm. Indicada intubação para proteção de vias aéreas e controle da PaCO2. Não há monitor de PIC disponível — você controla a pressão intracraniana indiretamente pelo controle fino da ventilação. O paciente está sedado e em VM.",
+
+  "clinical_context": "TCE grave com HIC suspeita. O CO2 é o principal vasodilatador cerebral: PaCO2 elevada → vasodilatação → aumento do volume sanguíneo cerebral → elevação da PIC. Hiperventilação reduz PIC mas causa vasoconstrição com risco de isquemia cerebral se PaCO2 < 30-32 mmHg. Meta: PaCO2 35-40 mmHg (normocapnia). Hiperventilação profilática não está indicada — apenas terapêutica temporária em herniação iminente. SpO2 ≥ 95% é mandatória (hipoxemia é lesão cerebral secundária). PEEP baixo preferível para não elevar pressão intratorácica e reduzir drenagem venosa cerebral."
+}

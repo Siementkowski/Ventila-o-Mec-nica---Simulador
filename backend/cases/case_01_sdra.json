@@ -1,0 +1,98 @@
+{
+  "id": "01_sdra",
+  "name": "SDRA Moderada — Pneumonia Bilateral",
+  "pathology": "sdra",
+  "difficulty": "intermediario",
+
+  "patient_baseline": {
+    "age": 45,
+    "weight_kg": 80,
+    "height_cm": 175,
+    "sex": "M"
+  },
+
+  "initial_physiology": {
+    "Crs": 25,
+    "Raw": 8,
+    "shunt": 0.38,
+    "drive_co2": 1.15,
+    "FRC": 1800,
+    "auto_peep_tendency": false
+  },
+
+  "initial_vitals": {
+    "SpO2": 0.87,
+    "PaO2": 52,
+    "PaCO2": 46,
+    "pH": 7.33,
+    "HCO3": 23,
+    "HR": 118,
+    "SBP": 105,
+    "DBP": 65,
+    "temperature": 38.8
+  },
+
+  "recommended_settings": {
+    "mode": "VCV",
+    "VC_ml_kg": 6,
+    "RR": 18,
+    "PEEP": 12,
+    "FiO2": 0.6,
+    "Pinsp": null,
+    "Psupport": null,
+    "ie_ratio": 0.333
+  },
+
+  "deterioration_triggers": [
+    {
+      "condition_param": "PEEP",
+      "operator": "<",
+      "threshold": 8,
+      "duration_ticks": 90,
+      "effect": { "shunt_delta": 0.04, "Crs_delta": -2.0 },
+      "description": "PEEP insuficiente — desrecrutamento alveolar progressivo"
+    },
+    {
+      "condition_param": "driving_pressure",
+      "operator": ">",
+      "threshold": 15,
+      "duration_ticks": 60,
+      "effect": { "Crs_delta": -3.0, "shunt_delta": 0.02 },
+      "description": "VILI — lesão pulmonar induzida pela ventilação (driving pressure > 15)"
+    },
+    {
+      "condition_param": "Pplat",
+      "operator": ">",
+      "threshold": 30,
+      "duration_ticks": 60,
+      "effect": { "Crs_delta": -4.0, "shunt_delta": 0.03 },
+      "description": "Barotrauma — pressão de platô > 30 cmH2O"
+    },
+    {
+      "condition_param": "FiO2",
+      "operator": "<",
+      "threshold": 0.4,
+      "duration_ticks": 120,
+      "effect": { "shunt_delta": 0.05 },
+      "description": "FiO2 insuficiente para hipoxemia grave"
+    }
+  ],
+
+  "victory_condition": {
+    "SpO2_min": 0.92,
+    "PaO2_min": 60,
+    "Pplat_max": 30,
+    "sustained_ticks": 60,
+    "description": "Manter SpO2 >= 92%, PaO2 >= 60, Pplat <= 30 por 60 ticks (driving pressure elevada e esperada com Crs=25)"
+  },
+
+  "defeat_condition": {
+    "SpO2_min": 0.80,
+    "SBP_min": 70,
+    "description": "SpO2 < 80% ou choque refratário (PAS < 70)"
+  },
+
+  "narrative_intro": "Masculino, 45 anos, admitido com 5 dias de febre e dispneia progressiva. Tomografia: opacidades bilaterais difusas. Gasometria na admissão: PaO2/FiO2 = 130 (SDRA moderada, Berlin). Saturação de 82% em máscara com reservatório. Indicado intubação orotraqueal. O paciente está intubado, sedado e curarizado. Você assume o ventilador.",
+
+  "clinical_context": "SDRA moderada por pneumonia bilateral. Fisiopatologia: colapso alveolar difuso com shunt intrapulmonar elevado, complacência pulmonar reduzida, hipoxemia refratária. Estratégia protetora obrigatória: VC 6ml/kg de peso predito, Pplat ≤ 30, driving pressure ≤ 15. PEEP alto para recrutar alvéolos e reduzir shunt. FiO2 titulada para SpO2 92-96%. Permissividade de hipercapnia aceitável (pH > 7.20)."
+}

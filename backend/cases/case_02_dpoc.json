@@ -1,0 +1,100 @@
+{
+  "id": "02_dpoc",
+  "name": "DPOC Exacerbado com Hipercapnia",
+  "pathology": "dpoc",
+  "difficulty": "avancado",
+
+  "patient_baseline": {
+    "age": 68,
+    "weight_kg": 62,
+    "height_cm": 170,
+    "sex": "M"
+  },
+
+  "initial_physiology": {
+    "Crs": 55,
+    "Raw": 15,
+    "shunt": 0.18,
+    "drive_co2": 1.35,
+    "FRC": 4200,
+    "auto_peep_tendency": true
+  },
+
+  "initial_vitals": {
+    "SpO2": 0.84,
+    "PaO2": 48,
+    "PaCO2": 72,
+    "pH": 7.27,
+    "HCO3": 31,
+    "HR": 122,
+    "SBP": 98,
+    "DBP": 58,
+    "temperature": 37.9
+  },
+
+  "recommended_settings": {
+    "mode": "VCV",
+    "VC_ml_kg": 7,
+    "RR": 12,
+    "PEEP": 5,
+    "FiO2": 0.35,
+    "Pinsp": null,
+    "Psupport": null,
+    "ie_ratio": 0.25
+  },
+
+  "deterioration_triggers": [
+    {
+      "condition_param": "RR",
+      "operator": ">",
+      "threshold": 16,
+      "duration_ticks": 60,
+      "effect": { "Raw_delta": 1.5 },
+      "description": "FR alta → auto-PEEP crescente → aprisionamento de ar"
+    },
+    {
+      "condition_param": "auto_peep",
+      "operator": ">",
+      "threshold": 8,
+      "duration_ticks": 30,
+      "effect": { "SBP_delta": -15, "HR_delta": 20 },
+      "description": "Auto-PEEP grave → comprometimento hemodinâmico"
+    },
+    {
+      "condition_param": "auto_peep",
+      "operator": ">",
+      "threshold": 12,
+      "duration_ticks": 20,
+      "effect": { "SBP_delta": -25, "shunt_delta": 0.03 },
+      "description": "Auto-PEEP crítico → colapso hemodinâmico iminente"
+    },
+    {
+      "condition_param": "PEEP",
+      "operator": ">",
+      "threshold": 10,
+      "duration_ticks": 60,
+      "effect": { "SBP_delta": -10, "shunt_delta": 0.02 },
+      "description": "PEEP alto em DPOC → piora do aprisionamento de ar"
+    }
+  ],
+
+  "victory_condition": {
+    "SpO2_min": 0.90,
+    "PaCO2_max": 65,
+    "auto_peep_max": 5,
+    "pH_min": 7.32,
+    "sustained_ticks": 60,
+    "description": "SpO2 ≥ 90%, PaCO2 ≤ 65, auto-PEEP ≤ 5, pH ≥ 7.32 por 60 ticks"
+  },
+
+  "defeat_condition": {
+    "SpO2_min": 0.82,
+    "SBP_min": 70,
+    "auto_peep_max": 15,
+    "description": "SpO2 < 82%, choque ou auto-PEEP > 15 (hiperinsuflação dinâmica grave)"
+  },
+
+  "narrative_intro": "Masculino, 68 anos, DPOC GOLD IV (VEF1 28% previsto). Internado por exacerbação infecciosa, evoluiu com piora da dispneia e rebaixamento do nível de consciência. Gasometria antes da intubação: pH 7.19, PaCO2 89, PaO2 44. Indicada intubação de emergência. Você assume o ventilador de um paciente com pulmões hiperinsuflados, resistência elevada e risco imediato de auto-PEEP.",
+
+  "clinical_context": "DPOC exacerbado: hiperinsuflação dinâmica, resistência aérea muito aumentada. Risco principal: auto-PEEP por tempo expiratório insuficiente. FR deve ser baixa (10-14), I:E prolongado (1:3 ou 1:4) para permitir esvaziamento pulmonar completo. PEEP extrínseco baixo (3-5 cmH2O) — PEEP alto piora o aprisionamento. FiO2 apenas suficiente para SpO2 88-92% (evitar supressão do drive hipóxico em crônicos). Permissividade hipercápnica: aceitar PaCO2 cronicamente elevado, meta é retornar ao basal do paciente, não normalizar."
+}

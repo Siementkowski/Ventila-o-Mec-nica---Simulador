@@ -1,0 +1,107 @@
+{
+  "id": "05_asma",
+  "name": "Asma Grave Quase-Fatal",
+  "pathology": "asma",
+  "difficulty": "avancado",
+
+  "patient_baseline": {
+    "age": 34,
+    "weight_kg": 62,
+    "height_cm": 165,
+    "sex": "F"
+  },
+
+  "initial_physiology": {
+    "Crs": 48,
+    "Raw": 25,
+    "shunt": 0.18,
+    "drive_co2": 0.95,
+    "FRC": 3800,
+    "auto_peep_tendency": true
+  },
+
+  "initial_vitals": {
+    "SpO2": 0.89,
+    "PaO2": 58,
+    "PaCO2": 54,
+    "pH": 7.30,
+    "HCO3": 25,
+    "HR": 134,
+    "SBP": 95,
+    "DBP": 55,
+    "temperature": 37.1
+  },
+
+  "recommended_settings": {
+    "mode": "VCV",
+    "VC_ml_kg": 6,
+    "RR": 11,
+    "PEEP": 3,
+    "FiO2": 0.5,
+    "Pinsp": null,
+    "Psupport": null,
+    "ie_ratio": 0.22
+  },
+
+  "deterioration_triggers": [
+    {
+      "condition_param": "RR",
+      "operator": ">",
+      "threshold": 14,
+      "duration_ticks": 45,
+      "effect": { "Raw_delta": 2.0, "shunt_delta": 0.02 },
+      "description": "FR alta → hiperinsuflação dinâmica grave → auto-PEEP crescente"
+    },
+    {
+      "condition_param": "auto_peep",
+      "operator": ">",
+      "threshold": 10,
+      "duration_ticks": 30,
+      "effect": { "SBP_delta": -20, "HR_delta": 25 },
+      "description": "Auto-PEEP grave → colapso hemodinâmico por redução do retorno venoso"
+    },
+    {
+      "condition_param": "Ppeak",
+      "operator": ">",
+      "threshold": 45,
+      "duration_ticks": 30,
+      "effect": { "shunt_delta": 0.10, "Crs_delta": -15, "SBP_delta": -30 },
+      "description": "Barotrauma — pneumotórax hipertensivo (Ppeak > 45 cmH2O)"
+    },
+    {
+      "condition_param": "Ppeak",
+      "operator": ">",
+      "threshold": 50,
+      "duration_ticks": 15,
+      "effect": { "SBP_delta": -40, "HR_delta": 40, "shunt_delta": 0.15 },
+      "description": "Pneumotórax hipertensivo com colapso circulatório iminente"
+    },
+    {
+      "condition_param": "PEEP",
+      "operator": ">",
+      "threshold": 8,
+      "duration_ticks": 45,
+      "effect": { "Raw_delta": 1.5, "SBP_delta": -12 },
+      "description": "PEEP extrínseco alto em asma → soma ao auto-PEEP → hiperinsuflação"
+    }
+  ],
+
+  "victory_condition": {
+    "SpO2_min": 0.92,
+    "auto_peep_max": 6,
+    "Ppeak_max": 45,
+    "pH_min": 7.18,
+    "sustained_ticks": 60,
+    "description": "SpO2 >= 92%, auto-PEEP <= 6, Ppeak <= 45, pH >= 7.18 por 60 ticks (hipercapnia permissiva aceita)"
+  },
+
+  "defeat_condition": {
+    "SpO2_min": 0.82,
+    "SBP_min": 65,
+    "description": "SpO2 < 82% ou PAS < 65 (colapso hemodinâmico por pneumotórax ou auto-PEEP)"
+  },
+
+  "narrative_intro": "Feminina, 34 anos, asmática grave com múltiplas internações. Chegou à emergência em broncoespasmo refratário, sem resposta a salbutamol e corticoide IV, cianótica, com esforço respiratório mínimo (sinal de fadiga). Glasgow 12. Intubação de emergência realizada com dificuldade — paciente muito broncospástica. Você assume o ventilador. Resistência de vias aéreas extremamente elevada ao testar manualmente a bolsa. A armadilha do auto-PEEP te aguarda.",
+
+  "clinical_context": "Asma grave quase-fatal: broncoespasmo grave com Raw > 20 cmH2O/L/s, hiperinsuflação dinâmica, risco imediato de barotrauma e colapso hemodinâmico por auto-PEEP. Estratégia: FR baixa (8-12) para permitir expiração completa — I:E deve ser 1:4 ou 1:5, não 1:2. PEEP extrínseco baixo ou zero — o auto-PEEP já está presente, PEEP externo soma. FiO2 suficiente para SpO2 92-95%. Permissividade hipercápnica mandatória — tentar normalizar PaCO2 com FR alta é letal. VC moderado 6ml/kg. Monitorar Ppeak como proxy de auto-PEEP e risco de barotrauma. Se Ppeak subir progressivamente com mesmos parâmetros → hiperinsuflação crescente."
+}

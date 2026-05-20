@@ -1,0 +1,37 @@
+/* Mindray SV Series — color system */
+:root {
+  --bg-main:        #0a0a14;
+  --bg-panel:       #0d0d1a;
+  --bg-section:     #111122;
+  --bg-knob:        #1e1e30;
+  --bg-button:      #1a1a2e;
+  --bg-button-active: #003366;
+
+  --border-panel:   #2a2a4a;
+  --border-dim:     #1e1e35;
+
+  --text-label:     #7777aa;
+  --text-value:     #00ff88;
+  --text-value-dim: #00aa55;
+  --text-header:    #aaaacc;
+  --text-white:     #e0e0f0;
+
+  --knob-track:     #2a2a3a;
+  --knob-fill:      #00aaff;
+  --knob-indicator: #00ddff;
+
+  --alarm-critical: #ff2200;
+  --alarm-high:     #ffaa00;
+  --alarm-medium:   #ffdd00;
+  --alarm-low:      #00aaff;
+
+  --wave-pressure:  #ffdd00;
+  --wave-flow:      #00ff88;
+  --wave-volume:    #00aaff;
+
+  --led-green:      #00ff44;
+  --led-off:        #1a3a1a;
+
+  --font-mono: 'Courier New', 'Lucida Console', monospace;
+  --font-ui:   'Segoe UI', system-ui, sans-serif;
+}
